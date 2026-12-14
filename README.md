@@ -1,43 +1,109 @@
-# Car-Dealership-System
-A sytesm that was created to manage and maintain a secure system to any car dealership company
+# Car Dealership System
 
-Problem: Create a Car Record Management system that can perform the following operations:
-•	Insert record
+A Java Swing record manager for a car dealership, built around the JDK `LinkedList`: insert, delete, search and count car records through dialogs.
 
-•	Delete record
+![Java](https://img.shields.io/badge/Java-ED8B00?logo=openjdk&logoColor=white)
+![Swing](https://img.shields.io/badge/GUI-Java%20Swing-blue)
+![Data structure](https://img.shields.io/badge/data%20structure-LinkedList-informational)
+![Status](https://img.shields.io/badge/status-academic%20project-lightgrey)
+![Last commit](https://img.shields.io/github/last-commit/Syf-Almjd/Car-Dealership-System)
 
-•	Show record
+> **Academic project.** University coursework (course code `CCC2113` appears in the app's window titles) on linked lists and the Java Collections Framework. `System Documentation.docx` contains the original write-up.
 
-•	Search record
+## The assignment
 
-•	Check records Number
+Create a `Car` class, then a `CarList` class that wraps a JCF `LinkedList` and exposes the operations needed to manage records, plus a separate client class with `main` that prompts the user and calls `CarList`.
 
-Task Details, By using the Car class, create a CarList class that manipulates a collection of Car objects utilizing JCF-LinkedList. As such the main data member of this class is an object reference of the JCF-LinkedList. The CarList class should have among the required operations to manipulate a list such as: addAtFirst(), addAtLast(), addAtCertainLocation(), removeAtFirst(), removeAtLast(), removeAtCertainLocation(), searchCar(), toString(), checkIsEmpty(), getSize(), etc.. Some of these methods necessitate the use of appropriate Car class methods. Then, create a class that just contains a main method (as a client/driver program). This program should prompt a user to enter relevant inputs to manipulate Car objects (refer to the Car class). In order to manipulate the list of Car objects, appropriate methods of the CarList class should be invoked. 
+## Features
 
+- Login dialog with a 3-attempt limit before the program exits
+- **Add** a car at the first position, the last position, or a chosen index
+- **Remove** the first car, the last car, the car at an index, or all cars
+- **Search** by index, or check whether an exact car-details record exists
+- **Count** records and check for an empty list
+- **Show all** records with their index
+- Dialog-based error handling for bad indexes and empty lists
 
+A car record holds: register number, model, colour, engine size (cc) and year of manufacture.
 
-Approach: With the basic knowledge of operations on Linked Lists like insertion, deletion of elements in the Linked list, the record management system can be created. 
+## Architecture
 
-Below are the functionalities explained that are to be implemented:
+```mermaid
+classDiagram
+    class client {
+        +main(args)
+        +login()
+        +AddCar()
+        +RemoveCar()
+        +SearchCar()
+        +CheckCar()
+        +ShowCar()
+    }
+    class CarList {
+        -LinkedList~String~ carDatabase
+        +addAtFirst(data)
+        +addAtLast(data)
+        +addAtCertainLocation(data, index)
+        +removeAtFirst()
+        +removeAtLast()
+        +RemoveAtCertainLocation(index)
+        +searchCar(index)
+        +searchCarData(data)
+        +checkIsEmpty()
+        +getSize()
+        +showAll()
+    }
+    class Car {
+        -String registerNo
+        -String model
+        -String color
+        -Double cc
+        -int yearManufactured
+        +CarDetails() String
+    }
+    client --> CarList : uses
+    client --> Car : creates
+    Car ..> CarList : formatted details stored as text
+```
 
-Check Record: It is a utility function of creating a record it checks before insertion that the Record Already Exist or not. It uses the concept of checking for a Node with given Data in a linked list.
+The client builds a `Car`, converts it to its `CarDetails()` text and stores that text in the `LinkedList<String>`. Search by data therefore matches the full details string exactly.
 
-Create Record: It is as simple as creating a new node in the Empty Linked list or inserting a new node in a non-Empty linked list.
+## Tech stack
 
-Search Record: Search a Record weather it exits in the list. Here in the index is the number as unique number is for every car.
+| Area | Technology |
+| --- | --- |
+| Language | Java (default package, no build tool) |
+| Data structure | `java.util.LinkedList` (Java Collections Framework) |
+| GUI | Java Swing `JOptionPane` dialogs |
 
-Delete Record: Delete Record is similar to deleting a key from a linked list. User provides the index of the car he wants to delete, then it calls a function that returns an error if no such record with a given index is found otherwise it deletes the node with the given index.
+## Project structure
 
-Show Record: It shows the record is similar to printing all the elements of the Linked list.
-Exception Handling
+```text
+Car-Dealership-System/
+├── client.java                 # entry point: login, menus, input handling
+├── CarList.java                # LinkedList operations
+├── Car.java                    # car data class
+└── System Documentation.docx   # assignment write-up
+```
 
-Although the implementation of exception handling is quite simple few things must be taken into consideration, and I made sure that most of the error that the user can have are handled.
- 
+## Getting started
 
+Prerequisite: a JDK. The project compiles cleanly with OpenJDK 27.
 
-Please use the client file as the main file because it has the main function*
+```bash
+git clone https://github.com/Syf-Almjd/Car-Dealership-System.git
+cd Car-Dealership-System
+mkdir -p out
+javac -d out *.java
+java -cp out client
+```
 
-UserName: SaifAlmajd
+The login credentials are hard-coded in `client.java` (a coursework placeholder, not real authentication). Run the program from a desktop session, since it uses Swing dialogs.
 
-Password: Admin
+## Status and limitations
 
+Archived coursework. Records are stored as formatted strings rather than `Car` objects, so edits would require rebuilding the text; there is no persistence and no test suite. The compile step was verified; the GUI flow was not exercised here.
+
+## Author
+
+**Saif Almajd** - [github.com/Syf-Almjd](https://github.com/Syf-Almjd)
